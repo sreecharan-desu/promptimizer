@@ -3,30 +3,38 @@
 Production layout for Promptimizer. Runtime code lives under `apps/` and `packages/`. Reference material under `references/` is **not** imported by the app.
 
 ```
-hackathon/
+promptimizer/
 ├── apps/
 │   ├── web/                 # Next.js 15 — marketing, auth, console, portal, production /api/v1
+│   │   ├── public/          # Static assets (hero, brand SVGs)
 │   │   └── src/
 │   │       ├── app/         # App Router pages + route handlers
 │   │       ├── components/  # UI
+│   │       ├── fonts/       # Local fonts
 │   │       ├── lib/         # Client helpers
 │   │       └── server/      # Auth, DB, engine, optimizer domain
 │   │           └── optimizer/   # Quality-aware routing core (TS)
 │   ├── api/                 # FastAPI twin (Compose / self-host)
-│   │   └── app/
-│   │       ├── api/         # HTTP routes
-│   │       ├── core/        # Config, sessions
-│   │       ├── domain/      # Classifier, router, cache, optimizer/
-│   │       └── providers/   # OpenAI-compatible clients
-│   └── docs/                # Mintlify source (mirrors site /docs)
+│   │   ├── app/
+│   │   │   ├── api/         # HTTP routes
+│   │   │   ├── core/        # Config, sessions
+│   │   │   ├── data/        # Static / seed data
+│   │   │   ├── domain/      # Classifier, router, cache, optimizer/
+│   │   │   └── providers/   # OpenAI-compatible clients
+│   │   └── tests/
+│   └── docs/                # Mintlify source (docs.promptimizer.site)
 ├── packages/
 │   ├── sdk/                 # npm `promptimizer` — classify + client
 │   └── cli/                 # `promptimizer` binary
-├── docs/                    # Internal engineering notes
+├── benchmarks/              # k6 scripts + dated local results
+├── docs/                    # Internal engineering notes + media
+├── notebooks/               # Exploratory notebooks
 ├── references/
 │   └── llm-cost-optimizer/  # Attached ZIP + notebook (reference only)
-├── scripts/                 # Publish / ops scripts
+├── scripts/                 # Publish / ops / smoke scripts
+├── .github/workflows/       # CI + npm publish
 ├── docker-compose.yml
+├── Makefile
 ├── vercel.json
 └── .env.example
 ```
@@ -39,6 +47,6 @@ hackathon/
 | Auth / Postgres | `apps/web/src/server/{account,db,crypto}.ts` |
 | Live routing | `apps/web/src/server/engine.ts` + `optimizer/` |
 | Self-host twin | `apps/api` |
-| Customer-facing docs | `apps/web` `/docs` + `apps/docs` |
+| Customer-facing docs | [docs.promptimizer.site](https://docs.promptimizer.site) (`apps/docs` + `apps/web` `/docs`) |
 
 Do not run `references/llm-cost-optimizer` as a second product.
